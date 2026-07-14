@@ -1,19 +1,26 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Result</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
-
   <body>
-    <div class="container">
-      <h1>{{ prediction }}</h1>
+    <div class="container result-card">
+      <h2>Prediction Result</h2>
+      <p class="subtitle">Based on the machine learning classification model</p>
 
-      <a href="/">Check Another</a>
+      {% if "Approved" in prediction %}
+        <h1 class="result-title approved">🎉 {{ prediction }}</h1>
+      {% else %}
+        <h1 class="result-title rejected">❌ {{ prediction }}</h1>
+      {% endif %}
+
+      <a href="/" class="btn-secondary">← Check Another Application</a>
     </div>
   </body>
 </html>

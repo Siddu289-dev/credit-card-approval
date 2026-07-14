@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 import joblib
-import numpy as np
+import pandas as pd
 
 app = Flask(__name__)
 
@@ -21,7 +21,10 @@ def predict():
     loan = float(request.form["loan"])
     experience = float(request.form["experience"])
 
-    data = np.array([[age, income, score, loan, experience]])
+    data = pd.DataFrame(
+        [[age, income, score, loan, experience]],
+        columns=["Age", "Income", "CreditScore", "LoanAmount", "EmploymentYears"]
+    )
 
     prediction = model.predict(data)
 
